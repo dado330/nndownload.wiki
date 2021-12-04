@@ -41,7 +41,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 2. In order, what you need to insert:
     * Display Name: The name of the application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe without quotes)
-    * Arguments: /s/c start C:\Users\Davide\Documents\Nico\new_2.bat [HREF]
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [HREF] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
     * Placement: check "Toolbar button"
     * Close Tab: check "Close the source tab when the command is executed"
     * Click on the button "Update Application" on the right
@@ -374,7 +374,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
-    * Arguments: /s/c start C:\Users\Davide\Documents\Nico\new_2.bat [PRE_SCRIPT]
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
     * Pre JavaScript: 
         ```javascript
         function testing_fun() {
@@ -408,7 +408,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
-    * Arguments: /s/c start C:\Users\Davide\Documents\Nico\new_2.bat [PRE_SCRIPT]
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
     * Pre JavaScript: 
         ```javascript
         function testing_fun() {
