@@ -393,9 +393,9 @@ This guide is my solution in finding a way to download and close tabs automatica
     * Click on the button "Update Application" on the right
 
 4. Parameters inside the userscript should be changed as:
-  * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
-  * close_tab: true (if false tab will stay open)
-  * type: "B"; (or anything else that is not "C")
+   * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
+   * close_tab: true (if false tab will stay open)
+   * type: "B"; (or anything else that is not "C")
 5. Save the userscript
 6. Go to a page which media you want to download
 7. Use the shortcut defined in shortcut_in_use
@@ -427,10 +427,10 @@ This guide is my solution in finding a way to download and close tabs automatica
     * Click on the button "Update Application" on the right
 
 4. Parameters inside the userscript should be changed as:
-  * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
-  * close_tab: true (if false tab will stay open)
-  * type: "C";
-  * shortcut_delete_queue: ['a', 65, 'C'] (Decide a shortcut, now it's a,b,c pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
+   * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
+   * close_tab: true (if false tab will stay open)
+   * type: "C";
+   * shortcut_delete_queue: ['a', 65, 'C'] (Decide a shortcut, now it's a,b,c pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
 5. Save the userscript
 6. Go to a page which media you want to download
 7. Use the shortcut defined in shortcut_in_use
