@@ -402,7 +402,7 @@ This guide is my solution in finding a way to download and close tabs automatica
 9. The saved links queue will be automatically cleared
 
 
-### Solution C:
+## Solution C:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 
 2. In order what you need to insert:
