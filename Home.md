@@ -1,6 +1,6 @@
 # How to use nndownload with the press of a button (almost)
 
-This guide is my solution in finding a way to download and close tabs automatically from niconico
+This guide is the endpoint in my search for a way to download and close tabs automatically from niconico using nndownload.
 
 ### DISCLAIMER:
 * This is both my first Javascript and my first Bash script. I normally program in R and sometimes Python.
