@@ -371,7 +371,6 @@ This guide is my solution in finding a way to download and close tabs automatica
 
 ## Solution B:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
-
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
@@ -391,17 +390,16 @@ This guide is my solution in finding a way to download and close tabs automatica
     * Placement: check "Toolbar button"
     * Close Tab: uncheck "Close the source tab when the command is executed"
     * Click on the button "Update Application" on the right
-
-4. Parameters inside the userscript should be changed as:
+3. Parameters inside the userscript should be changed as:
    * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
    * close_tab: true (if false tab will stay open)
    * type: "B"; (or anything else that is not "C")
-5. Save the userscript
-6. Go to a page which media you want to download
-7. Use the shortcut defined in shortcut_in_use
-8. Repeat 6-7 until you want to download
-9. Click on the EAB extension toolbar button to download the saved links
-10. The saved links queue will be automatically cleared
+4. Save the userscript
+5. Go to a page which media you want to download
+6. Use the shortcut defined in shortcut_in_use
+7. Repeat 5-6 until you want to download
+8. Click on the EAB extension toolbar button to download the saved links
+9. The saved links queue will be automatically cleared
 
 
 ### Solution C:
@@ -425,15 +423,14 @@ This guide is my solution in finding a way to download and close tabs automatica
     * Placement: check "Toolbar button"
     * Close Tab: uncheck "Close the source tab when the command is executed"
     * Click on the button "Update Application" on the right
-
-4. Parameters inside the userscript should be changed as:
+3. Parameters inside the userscript should be changed as:
    * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
    * close_tab: true (if false tab will stay open)
    * type: "C";
    * shortcut_delete_queue: ['a', 65, 'C'] (Decide a shortcut, now it's a,b,c pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
-5. Save the userscript
-6. Go to a page which media you want to download
-7. Use the shortcut defined in shortcut_in_use
-8. Repeat 6-7 until you want to download
-9. Click on the EAB extension toolbar button to download the saved links
-10. If the downloads are successful you can clear the saved links queue by using the shortcut defined in shortcut_delete_queue
+4. Save the userscript
+5. Go to a page which media you want to download
+6. Use the shortcut defined in shortcut_in_use
+7. Repeat 5-6 until you want to download
+8. Click on the EAB extension toolbar button to download the saved links
+9. If the downloads are successful you can clear the saved links queue by using the shortcut defined in shortcut_delete_queue. Otherwise, repeat 8
