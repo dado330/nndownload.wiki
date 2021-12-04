@@ -12,7 +12,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 
 ## I found three types of solutions:
 * **A)** If you want to download a single video each time you press a button.
-* **B)** If you want to download by batch and delete saved links automatically when nndownload starts.
+* **B)** If you want to download by batch and delete saved links automatically.
 * **C)** If you want to download by batch and delete saved links at user input.
 
 
