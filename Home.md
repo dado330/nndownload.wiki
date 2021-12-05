@@ -30,8 +30,8 @@ This guide is the endpoint in my search for a way to download and close tabs aut
         
         set string=%*
         
-        // the following lines depend on which commands you run in your CMD.
-        // %string:,= % are the links to download, after you need to write the nndownload options you use.
+        REM the following lines depend on which commands you run in your CMD.
+        REM %string:,= % are the links to download, after you need to write the nndownload options you use.
         cd C:\Users\AAAAA\Documents\AAAAA
         python nndownload.py %string:,= % -u email@domain.com
         ```
@@ -39,7 +39,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
         ```bat
         @echo off
         
-        // replace EmptyFile.txt with the file name that you want
+        REM replace EmptyFile.txt with the file name that you want
         if not exist "%~dp0EmptyFile.txt" (copy NUL "%~dp0EmptyFile.txt")
         echo %1 >> "%~dp0EmptyFile.txt"
         exit
