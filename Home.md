@@ -398,7 +398,8 @@ Links will be saved in a local file. Use nndownload to download them manually.
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
-    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path or
+/s/c start PATH-TO-YOUR-BATH-FILE with the path to nndownload.exe)
     * Pre JavaScript: 
         ```javascript
         function testing_fun() {
@@ -434,7 +435,8 @@ Links will be saved in a local file. Use nndownload to download them manually.
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
-    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [PRE_SCRIPT] (substitute PATH-TO-YOUR-BATH-FILE with the correct path or
+/s/c start PATH-TO-YOUR-BATH-FILE with the path to nndownload.exe)
     * Pre JavaScript: 
         ```javascript
         function testing_fun() {
