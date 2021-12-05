@@ -57,10 +57,18 @@ This guide is the endpoint in my search for a way to download and close tabs aut
     * Click on the button "Update Application" on the right
 3. Click on the EAB extension toolbar button to download the media in the current tab and close it
 
+### Downsides(A):
+* Each download will open a new cmd window.
+* Each new window will require a login.
+* Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
+
 ## Solution B:
 Same as Solution A. What change is the bat file.
 
 Links will be saved in a local file. Use nndownload to download them manually.
+
+### Downsides(B):
+* The download needs to be started manually from CMD
 
 ## solution C/D
 ### Additional prerequisites for solution B/C:
@@ -416,6 +424,9 @@ Links will be saved in a local file. Use nndownload to download them manually.
 8. Click on the EAB extension toolbar button to download the saved links
 9. The saved links queue will be automatically cleared
 
+### Downsides(C):
+* When the CMD window is opened, the saved list of links will be deleted
+* Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
 
 ## Solution D:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
@@ -448,3 +459,7 @@ Links will be saved in a local file. Use nndownload to download them manually.
 7. Repeat 5-6 until you want to download
 8. Click on the EAB extension toolbar button to download the saved links
 9. If the downloads are successful you can clear the saved links queue by using the shortcut defined in shortcut_delete_queue. Otherwise, repeat 8
+
+### Downsides(D):
+* To delete the saved lists of links, an additional shortcut press is necessary.
+* Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
