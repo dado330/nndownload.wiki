@@ -10,7 +10,7 @@ This guide is the endpoint in my search for a way to download and close niconico
 * English is not my native language.
 
 
-## I found four options:
+## I found 4 options:
 * **A)** Download a single video each time you press a button.
 * **B)** Save links at user input and then manually download by batch.
 * **C)** Save links at user input, semi-automatically download by batch and delete saved links automatically.
