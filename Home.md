@@ -39,7 +39,8 @@ This guide is the endpoint in my search for a way to download and close tabs aut
         ```bat
         @echo off
         
-        REM replace EmptyFile.txt with the file name that you want
+        REM replace EmptyFile.txt with the file name that you want.
+        REM %~dp0 is the path of the bat file folder, you can change it to what you want.
         if not exist "%~dp0EmptyFile.txt" (copy NUL "%~dp0EmptyFile.txt")
         echo %1 >> "%~dp0EmptyFile.txt"
         exit
