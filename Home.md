@@ -417,7 +417,6 @@ Same as Solution A
 
 ## Solution D:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
-
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
     * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe)
