@@ -3,17 +3,18 @@
 This guide is the endpoint in my search for a way to download and close tabs automatically from niconico using nndownload.
 
 ### DISCLAIMER:
-* This is both my first Javascript and my first Bash script. I normally program in R and sometimes Python.
+* This is both my first Javascript and my first Shell script. I normally program in R and sometimes Python.
 * This was created in half a day.
 * A browser extension would be more powerful, flexible and easier from the user perspective.
 * It's tested only for the combination Windows 10/Firefox 94/Violentmonkey.
 * English is not my native language.
 
 
-## I found three types of solutions:
-* **A)** If you want to download a single video each time you press a button.
-* **B)** If you want to download by batch and delete saved links automatically.
-* **C)** If you want to download by batch and delete saved links at user input.
+## I found four types of solutions:
+* **A)** Download a single video each time you press a button.
+* **B)** Save links and then manually download by batch.
+* **C)** Save links, semi-automatically download by batch and delete saved links automatically.
+* **D)** Save links, semi-automatically download by batch and delete saved links at user input.
 
 
 ### General prerequisites:
@@ -22,18 +23,27 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 3. Install its [native client](https://github.com/andy-portmen/native-client/releases).
    * [How to install the native client](https://add0n.com/external-application-button.html#faq7)
    * [Why does it need admin privilege? Can we not give it?](https://add0n.com/external-application-button.html#faq6)
-4. Create a BAT file as
-
-    ```bat
-    @echo off
-    
-    set string=%*
-    
-    // the following lines depend on which commands you run in your CMD.
-    // %string:,= % are the links to download, after you need to write the nndownload options you use.
-    cd C:\Users\AAAAA\Documents\AAAAA
-    python nndownload.py %string:,= % -u email@domain.com
-    ```
+4. Create a BAT file
+   * Solution A/C/D
+        ```bat
+        @echo off
+        
+        set string=%*
+        
+        // the following lines depend on which commands you run in your CMD.
+        // %string:,= % are the links to download, after you need to write the nndownload options you use.
+        cd C:\Users\AAAAA\Documents\AAAAA
+        python nndownload.py %string:,= % -u email@domain.com
+        ```
+   * Solution B
+        ```bat
+        @echo off
+        
+        // replace EmptyFile.txt with the file name that you want
+        if not exist "%~dp0EmptyFile.txt" (copy NUL "%~dp0EmptyFile.txt")
+        echo %1 >> "%~dp0EmptyFile.txt"
+        exit
+        ```
 
 
 ## Solution A:
@@ -47,7 +57,10 @@ This guide is the endpoint in my search for a way to download and close tabs aut
     * Click on the button "Update Application" on the right
 3. Click on the EAB extension toolbar button to download the media in the current tab and close it
 
-## solution B/C
+## Solution B:
+Same as Solution A
+
+## solution C/D
 ### Additional prerequisites for solution B/C:
 
 5. An extension that runs userscripts: Tampermonkey, Violentmonkey, Greasemonkey... (I'm using Violentmonkey)
@@ -67,7 +80,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
     var shortcut_in_use = [67, 'A', 't'] /* same as ['C', 'A', 'T']*/
     const close_tab = true
     
-    const type = "C";
+    const type = "D";
     var shortcut_delete_queue = ['a', 65, 'C'] /* same as ['A', 'B', 'C'], valid only if type == "C"*/
     
     // Constants
@@ -338,7 +351,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
       let isKeyDown = (type == 'keydown');
       keys[keyCode] = isKeyDown;
     
-      if(isKeyDown && type == "C" && shortcut_delete_queue.map(i => keys[i]).every(Boolean)){
+      if(isKeyDown && type == "D" && shortcut_delete_queue.map(i => keys[i]).every(Boolean)){
          localStorage.setItem("nndownload-queue", Array());
       }
       
@@ -369,7 +382,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
     window.addEventListener("keydown", handleKeyPress);
     ```
 
-## Solution B:
+## Solution C:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
@@ -393,7 +406,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 3. Parameters inside the userscript should be changed as:
    * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
    * close_tab: true (if false tab will stay open)
-   * type: "B"; (or anything else that is not "C")
+   * type: "C"; (or anything else that is not "C")
 4. Save the userscript
 5. Go to a page which media you want to download
 6. Use the shortcut defined in shortcut_in_use
@@ -402,7 +415,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 9. The saved links queue will be automatically cleared
 
 
-## Solution C:
+## Solution D:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 
 2. In order what you need to insert:
@@ -426,7 +439,7 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 3. Parameters inside the userscript should be changed as:
    * shortcut_in_use: [67, 'A', 't'] (Decide a shortcut, now it's c,a,t pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
    * close_tab: true (if false tab will stay open)
-   * type: "C";
+   * type: "D";
    * shortcut_delete_queue: ['a', 65, 'C'] (Decide a shortcut, now it's a,b,c pressed at the same time. Look at Alias dictionary for key names/number. No limit to keys)
 4. Save the userscript
 5. Go to a page which media you want to download
