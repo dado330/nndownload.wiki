@@ -10,7 +10,7 @@ This guide is the endpoint in my search for a way to download and close niconico
 * English is not my native language.
 
 
-## I found four types of solutions:
+## I found four options:
 * **A)** Download a single video each time you press a button.
 * **B)** Save links at user input and then manually download by batch.
 * **C)** Save links at user input, semi-automatically download by batch and delete saved links automatically.
@@ -24,7 +24,7 @@ This guide is the endpoint in my search for a way to download and close niconico
    * [How to install the native client](https://add0n.com/external-application-button.html#faq7)
    * [Why does it need admin privilege? Can we not give it?](https://add0n.com/external-application-button.html#faq6)
 4. Create a BAT file
-   * Solution A/C/D
+   * Options A/C/D
         ```bat
         @echo off
         
@@ -35,7 +35,7 @@ This guide is the endpoint in my search for a way to download and close niconico
         cd C:\Users\AAAAA\Documents\AAAAA
         python nndownload.py %string:,= % -u email@domain.com
         ```
-   * Solution B
+   * Option B
         ```bat
         @echo off
         
@@ -47,7 +47,7 @@ This guide is the endpoint in my search for a way to download and close niconico
         ```
 
 
-## Solution A:
+## Option A:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 2. In order, what you need to insert:
     * Display Name: The name of the application in EAB. Irrelevant.
@@ -63,16 +63,16 @@ This guide is the endpoint in my search for a way to download and close niconico
 * Each new window will require a login.
 * Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
 
-## Solution B:
-Same as Solution A. What change is the bat file.
+## Option B:
+Same as option A. What change is the bat file.
 
 Links will be saved in a local file. Use nndownload to download them manually.
 
 ### Downsides(B):
 * The download needs to be started manually from CMD
 
-## solution C/D
-### Additional prerequisites for solution B/C:
+## Options C/D
+### Additional prerequisites for options B/C:
 
 5. An extension that runs userscripts: Tampermonkey, Violentmonkey, Greasemonkey... (I'm using Violentmonkey)
 6. Create a new userscript. In my case, I clicked on the toolbar button of Violentmonkey and pressed the symbol plus on the upper right corner of the popup window.
@@ -393,7 +393,7 @@ Links will be saved in a local file. Use nndownload to download them manually.
     window.addEventListener("keydown", handleKeyPress);
     ```
 
-## Solution C:
+## Option C:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
@@ -430,7 +430,7 @@ Links will be saved in a local file. Use nndownload to download them manually.
 * When the CMD window is opened, the saved list of links will be deleted
 * Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
 
-## Solution D:
+## Option D:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
 2. In order what you need to insert:
     * Display Name: the name of application in EAB. Irrelevant.
