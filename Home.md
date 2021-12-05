@@ -12,9 +12,9 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 
 ## I found four types of solutions:
 * **A)** Download a single video each time you press a button.
-* **B)** Save links and then manually download by batch.
-* **C)** Save links, semi-automatically download by batch and delete saved links automatically.
-* **D)** Save links, semi-automatically download by batch and delete saved links at user input.
+* **B)** Save links at user input and then manually download by batch.
+* **C)** Save links at user input, semi-automatically download by batch and delete saved links automatically.
+* **D)** Save links at user input, semi-automatically download by batch and delete saved links at user input.
 
 
 ### General prerequisites:
