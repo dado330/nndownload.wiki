@@ -58,7 +58,8 @@ This guide is the endpoint in my search for a way to download and close tabs aut
 3. Click on the EAB extension toolbar button to download the media in the current tab and close it
 
 ## Solution B:
-Same as Solution A
+Same as Solution A. What changes is the bat files
+Links will be saved in a local file. Use nndownload to download them manually.
 
 ## solution C/D
 ### Additional prerequisites for solution B/C:
