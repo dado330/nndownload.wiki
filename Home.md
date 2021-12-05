@@ -79,10 +79,10 @@ Links will be saved in a local file. Use nndownload to download them manually.
    * Inside the userscript put the code below, then save it
     ```javascript
     // ==UserScript==
-    // @name    test
+    // @name          nndownload helper
     // @namespace     https://github.com/AlexAplin/nndownload
     // @description   Create list of link to download via nndownload
-    // @include       https://www.nicovideo.jp/*
+    // @include       *
     // @version       0.1
     // @grant window.close
     // ==/UserScript==
