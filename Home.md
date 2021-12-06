@@ -12,18 +12,20 @@ This guide is the endpoint in my search for a way to download and close niconico
 
 ## I found 4 options:
 * **A)** Download a single video each time you press a button.
-* **B)** Save links at user input and then manually download by batch.
+* **B)** Save links at user input and then manually download by batch. (B1 using External Application Button , B2 using a userscript)
 * **C)** Save links at user input, semi-automatically download by batch and delete saved links automatically.
 * **D)** Save links at user input, semi-automatically download by batch and delete saved links at user input.
 
 
 ### General prerequisites:
-1. Tested that using nndownload via cmd works.
-2. Install [External Application Button](https://add0n.com/external-application-button.html). (From now on called EAB)
-3. Install its [native client](https://github.com/andy-portmen/native-client/releases).
+* Tested that using nndownload via cmd or nndownload.exe works.
+
+## External Application Button prerequisites: (A/B1/C/D)
+1. Install [External Application Button](https://add0n.com/external-application-button.html). (From now on called EAB)
+2. Install its [native client](https://github.com/andy-portmen/native-client/releases).
    * [How to install the native client](https://add0n.com/external-application-button.html#faq7)
    * [Why does it need admin privilege? Can we not give it?](https://add0n.com/external-application-button.html#faq6)
-4. Create a BAT file
+3. Create a BAT file
    * Options A/C/D
         ```bat
         @echo off
@@ -46,36 +48,10 @@ This guide is the endpoint in my search for a way to download and close niconico
         exit
         ```
 
+## Userscript prerequisites: (B2/C/D)
 
-## Option A:
-1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
-2. In order, what you need to insert:
-    * Display Name: The name of the application in EAB. Irrelevant.
-    * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe without quotes)
-    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [HREF] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
-    * Placement: check "Toolbar button"
-    * Close Tab: check "Close the source tab when the command is executed"
-    * Click on the button "Update Application" on the right
-3. Click on the EAB extension toolbar button to download the media in the current tab and close it
-
-### Downsides(A):
-* Each download will open a new cmd window.
-* Each new window will require a login.
-* Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
-
-## Option B:
-Same as option A. What change is the bat file.
-
-Links will be saved in a local file. Use nndownload to download them manually.
-
-### Downsides(B):
-* The download needs to be started manually from CMD
-
-## Options C/D
-### Additional prerequisites for options B/C:
-
-5. An extension that runs userscripts: Tampermonkey, Violentmonkey, Greasemonkey... (I'm using Violentmonkey)
-6. Create a new userscript. In my case, I clicked on the toolbar button of Violentmonkey and pressed the symbol plus on the upper right corner of the popup window.
+1. An extension that runs userscripts: Tampermonkey, Violentmonkey, Greasemonkey... (I'm using Violentmonkey)
+2. Create a new userscript. In my case, I clicked on the toolbar button of Violentmonkey and pressed the symbol plus on the upper right corner of the popup window.
    * Inside the userscript put the code below, then save it
     ```javascript
     // ==UserScript==
@@ -85,15 +61,22 @@ Links will be saved in a local file. Use nndownload to download them manually.
     // @include       *
     // @version       0.1
     // @grant window.close
+    // @require       https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js
     // ==/UserScript==
     
     // Parameters
-    var shortcut_in_use = [67, 'A', 't'] /* same as ['C', 'A', 'T']*/
+    
     const close_tab = true
-    
-    const type = "D";
+
+    var shortcut_in_use = [67, 'A', 't'] /* same as ['C', 'A', 'T']*/
+
+    const type = "C";
     var shortcut_delete_queue = ['a', 65, 'C'] /* same as ['A', 'B', 'C'], valid only if type == "C"*/
-    
+
+    const name_file_to_download = "nicovideo links.txt";
+    const clear_queue = true;
+    var shortcut_download_queue = ['a', 's', 'd'] /* same as ['A', 'B', 'C'], valid only if type == "C"*/
+
     // Constants
     const regex = new RegExp("https?://(((ch|sp|www|seiga|live|cas)\.)((nicovideo\.jp/)(watch|mylist|user\/illust|user\/manga|user|comic|seiga|gate|article|channel|manga|illust))/|(nico\.ms)/)([a-zA-Z0-9-]+?)");
     const alias = {
@@ -364,6 +347,14 @@ Links will be saved in a local file. Use nndownload to download them manually.
     
       if(isKeyDown && type == "D" && shortcut_delete_queue.map(i => keys[i]).every(Boolean)){
          localStorage.setItem("nndownload-queue", Array());
+      }  
+
+      if(isKeyDown && shortcut_download_queue.map(i => keys[i]).every(Boolean)){
+        console.log(Object.values(vis["data"]).join('\n'));
+        var blob = new Blob([Object.values(vis["data"]).join('\n')], {type: "text/plain;charset=utf-8"});
+        saveAs(blob, name_file_to_download);
+        Object.values(keys).map(x => false)
+        if(clear_queue){localStorage.setItem("nndownload-queue", Array());}
       }
       
       if(isKeyDown && shortcut_in_use.map(i => keys[i]).every(Boolean) && regex.test(window.location.href)){
@@ -383,6 +374,10 @@ Links will be saved in a local file. Use nndownload to download them manually.
     shortcut_delete_queue = shortcut_delete_queue.map(function(e) {
       return Number.isInteger(e) ? e : alias[e.toUpperCase()];
     });
+
+    shortcut_download_queue = shortcut_download_queue.map(function(e) {
+      return Number.isInteger(e) ? e : alias[e.toUpperCase()];
+    });
     
     var sto = localStorage.getItem("nndownload-queue") ? localStorage.getItem("nndownload-queue") : '{"data":{}}';
     var vis = JSON.parse(sto);
@@ -392,6 +387,44 @@ Links will be saved in a local file. Use nndownload to download them manually.
     window.addEventListener("keyup", handleKeyPress);
     window.addEventListener("keydown", handleKeyPress);
     ```
+
+## Option A:
+1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
+2. In order, what you need to insert:
+    * Display Name: The name of the application in EAB. Irrelevant.
+    * Executable Name: your CMD path. (In most cases C:\Windows\System32\cmd.exe without quotes)
+    * Arguments: /s/c start PATH-TO-YOUR-BATH-FILE [HREF] (substitute PATH-TO-YOUR-BATH-FILE with the correct path)
+    * Placement: check "Toolbar button"
+    * Close Tab: check "Close the source tab when the command is executed"
+    * Click on the button "Update Application" on the right
+3. Click on the EAB extension toolbar button to download the media in the current tab and close it
+
+### Downsides(A):
+* Each download will open a new cmd window.
+* Each new window will require a login.
+* Each CMD window is a child process of the browser. (in general, if you close the browser the CMDs will be terminated)
+
+
+## Option B1:
+Same as option A. What change is the bat file.
+
+Links will be saved in a local file. Use nndownload to download them manually.
+
+### Downsides(B1):
+* The download needs to be started manually from CMD
+
+## Option B2:
+1. Go to a page which media you want to download
+2. Use the shortcut defined in shortcut_in_use
+3. Repeat 1-2 until you want to download
+4. Use the shortcut defined in shortcut_download_queue to start the download of a file with name defined in name_file_to_download that contains all your saved links.
+5. If your parameter clear_queue is set to true the saved links queue will be automatically cleared otherwise you need to use the shortcut defined in shortcut_delete_queue
+
+### Downsides(B2):
+* The download needs to be started manually from CMD
+* Need to download the file manually with the browser
+* The old links removal might be a bit tricky compared to B1
+
 
 ## Option C:
 1. Click the EAB extension toolbar button. This will open the "Application setup" tab.
